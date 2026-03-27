@@ -38,6 +38,8 @@ html.is-leaving .transition-fade {
     max-width: 100vw;
 }
 
+/*   The default desktop sizes */
+
 body {
     position: absolute;
     /* center the element */
@@ -56,6 +58,8 @@ main{
     margin-top: max(12%, 125px);
     z-index: 1;
 }
+
+
 
 html {
     font-size: 62.5%;
@@ -90,6 +94,8 @@ a {
 .docs{
     color: #2471A3
 }
+
+/*   The default desktop sizes */
 
 .header{
     width: 80%;
@@ -195,7 +201,7 @@ a {
     }
 
 }
-/*   For movile sizes */
+/*   For mobile sizes */
 @media only screen and (max-width: 768px) {
 
     body {
@@ -325,6 +331,7 @@ a {
 
 
 }
+
 
 /* Body text */
 

@@ -1,0 +1,122 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[left=2cm,right=2cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\usepackage{url}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\pagestyle{empty}
+\urlstyle{same}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.05}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{R}[1]{>{\RaggedLeft\arraybackslash}p{#1}}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{0.95em}%
+  {\large\scshape #1}\par
+  \vspace{0.28em}%
+  \hrule
+  \vspace{0.6em}%
+}
+
+\newcommand{\entry}[2]{#1\hfill #2\\[0.1em]}
+
+\begin{document}
+
+{\centering
+    {\LARGE\textsc{Nicolás Urdaneta}}\\[0.35em]
+    \href{mailto:n.urdaneta@duke.edu}{n.urdaneta@duke.edu} \enspace $\vert$ \enspace
+    \href{https://nicolasurdaneta.github.io}{nicolasurdaneta.github.io}
+    \par
+}
+
+\cvsection{Profile}
+Economics Ph.D. student at Duke University working on trade, firm dynamics, and macroeconomic development.
+
+\cvsection{Education}
+\entry{Ph.D. in Economics, \textbf{Duke University}}{2022--Present}
+\entry{M.A. in Economics, \textbf{Universidad de los Andes}, Colombia (\textit{cum laude})}{2019--2021}
+\entry{B.A. in Economics, \textbf{Universidad de los Andes}, Colombia (\textit{cum laude})}{2015--2019}
+
+\vspace{-5mm}
+
+\cvsection{Published Papers}
+\textbf{The Size and Life-Cycle Growth of Plants: The Role of Productivity, Demand, and Wedges}. \textit{The Review of Economic Studies}, 2024. With \textit{Marcela Eslava} and \textit{John Haltiwanger}. [\href{https://academic.oup.com/restud/advance-article/doi/10.1093/restud/rdad029/7054272?login=true}{paper}]\par
+
+\textbf{Businesses and Inequality in Latin America}. \textit{Oxford Open Economics}, 2025. With \textit{Marcela Eslava}, \textit{Marcela Meléndez}, \textit{Gabriel Ulysea}, and \textit{Ignacio Flores}. [\href{https://academic.oup.com/ooec/article/4/Supplement_1/i334/8046485?login=true}{paper}]\par
+
+\cvsection{Working Papers}
+\textbf{Who Pays for Tariffs Along the Supply Chain? Evidence from European Wine Tariffs}. \textit{NBER Working Paper}, 2025. With \textit{Aaron Flaaen}, \textit{Ali Hortaçsu}, \textit{Felix Tintelnot}, and \textit{Daniel Yi Xu}. [\href{https://www.nber.org/papers/w34392}{paper}]\par
+
+\textbf{Business Size, Development, and Inequality in Latin America: A Tale of One Tail}. \textit{Econometric Society Monographs, Thirteenth World Congress}, forthcoming. With \textit{Marcela Eslava}, \textit{Marcela Meléndez}, and \textit{Laura Tenjo}. [\href{https://nicolasurdaneta.github.io/documents/WB_Business_Size.pdf}{paper}]\par
+
+\textbf{``Sorting'' Out Gender Discrimination and Disadvantage: Evidence from Student Evaluations of Teaching}. \textit{NBER Working Paper}, 2025. With \textit{Sara Ayllón}, \textit{Lars Lefgren}, \textit{Richard Patterson}, and \textit{Olga Stoddard}. [\href{https://www.nber.org/papers/w33911}{paper}]\par
+
+\cvsection{Work in Progress}
+\textbf{Regional Policy in the Presence of Informality}. With \textit{Rafael Dix-Carneiro} and \textit{Sharon Traiberman}.
+
+\cvsection{Pre-Doctoral Work}
+\textbf{``Talented'' Men and ``Kind'' Women? Gender Bias in Student Evaluations of Teaching}. \textit{Documento CEDE No. 46}, 2021 (master's thesis). [\href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3919797}{paper}] [\href{https://www.elespectador.com/educacion/los-profes-crack-y-las-profes-amables-el-sesgo-de-genero-en-las-aulas/}{media coverage}]
+
+\cvsection{Research Experience}
+\entry{Research Assistant, Daniel Xu and Felix Tintelnot, Duke University}{Aug. 2024--Present}
+\entry{Research Assistant, Marcela Eslava, Universidad de los Andes}{Jun. 2019--Jul. 2022}
+
+\cvsection{Teaching Experience}
+\textbf{Teaching Assistant, Duke University}
+
+\entry{First-Year Ph.D. Econometrics}{Fall 2023--Spring 2024}
+
+\vspace{-2mm}
+
+\textbf{Teaching Assistant, Universidad de los Andes}
+
+\entry{Impact Evaluation for Public Policy}{2020-II}
+\entry{Intermediate Econometrics}{2020 Summer}
+\entry{World Economic History}{2020-I}
+\entry{Intermediate Macroeconomics}{2019-II and 2020-I}
+
+\cvsection{Ph.D. Field Courses}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{4.15cm}Y}
+\toprule
+Course & Topics Covered \\
+\midrule
+International Trade & Ricardian models and quantitative models of trade; increasing returns and heterogeneous firms; Heckscher--Ohlin models of trade; gravity equation; trade and labor; trade and inequality; pro-competitive models of trade. \\
+Industrial Organization & Demand estimation; vertically integrated markets; bargaining theory; price discrimination; static and dynamic models of entry; single-agent dynamics; dynamic oligopoly models. \\
+Micro-Founded Macroeconomics and Firm Dynamics & Misallocation; technology; firm finance; non-convexities; uncertainty and information; worker hierarchies; within-firm dynamics; markups; competitiveness; labor shares; inequality; entrepreneurship. \\
+Production Networks & Exogenous networks in closed and open economies; endogenous networks; shock propagation; pricing in production networks; labor markets in production networks; industrial policy in production networks. \\
+Macro Labor & Random search theory and applications; directed search theory and applications; wage-posting theory and applications; sequential search models; monopsony. \\
+Heterogeneity and Macro & Fiscal multipliers and micro-to-macro aggregation; fixed-cost expenses and business-cycle implications; housing prices and policy; monopsony. \\
+Productivity & Models of production functions and capital accumulation; estimation of production functions; markup estimation; dispersion and reallocation. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\cvsection{Presentations}
+\textbf{2025}: Penn State, Midwest Trade \& Theory Conference; NC State, Tariffs and Trade Policy Conference.
+
+\cvsection{Referee Services}
+Economía LACEA Journal; Desarrollo y Sociedad.
+
+\cvsection{Languages}
+English (fluent); Spanish (native).
+
+\end{document}
