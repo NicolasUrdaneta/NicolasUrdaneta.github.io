@@ -1,73 +1,63 @@
-
 /* TRANSITIONS */
-const swup = new Swup();
-
+if (typeof Swup !== 'undefined') {
+  const swup = new Swup();
+}
 
 /* NAVIGATION MENU */
-const hamburger = document.querySelector(".hamburger");
-const navMenu = document.querySelector(".nav-menu");
-
-hamburger.addEventListener("click", mobileMenu);
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
 
 function mobileMenu() {
-    hamburger.classList.toggle("active");
-    navMenu.classList.toggle("active");
+  if (!hamburger || !navMenu) return;
+  hamburger.classList.toggle('active');
+  navMenu.classList.toggle('active');
+  hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active') ? 'true' : 'false');
 }
-const navLink = document.querySelectorAll(".nav-link");
 
-navLink.forEach(n => n.addEventListener("click", closeMenu));
+if (hamburger) {
+  hamburger.addEventListener('click', mobileMenu);
+}
+
+const navLink = document.querySelectorAll('.nav-link');
+navLink.forEach((n) => n.addEventListener('click', closeMenu));
 
 function closeMenu() {
-    hamburger.classList.remove("active");
-    navMenu.classList.remove("active");
-};
+  if (!hamburger || !navMenu) return;
+  hamburger.classList.remove('active');
+  navMenu.classList.remove('active');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
 
 /* READ MORE */
-
-
 function readMore(btn) {
-  const abstract = btn.previousElementSibling; // assumes <button> follows <p class="content">
-  abstract.classList.toggle("show");
+  const abstract = btn.previousElementSibling;
+  if (!abstract) return;
 
-  if (abstract.classList.contains("show")) {
-    btn.textContent = "Hide abstract";
+  abstract.classList.toggle('show');
+  const isOpen = abstract.classList.contains('show');
+  btn.textContent = isOpen ? 'Hide abstract' : 'Show abstract';
+  btn.classList.toggle('is-open', isOpen);
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+/* TRIANGLE TO DISPLAY MORE CONTENT */
+function readMoreTriangle(container) {
+  const text = container.querySelector('.hidden-text');
+  const triangle = container.querySelector('.triangle-button');
+
+  if (event.target.closest('.hidden-text')) {
+    event.stopPropagation();
+    return;
+  }
+
+  if (text.style.display === 'none' || text.style.display === '') {
+    text.style.display = 'block';
+    triangle.classList.add('down');
+    triangle.classList.add('gray');
   } else {
-    btn.textContent = "Show abstract";
+    text.style.display = 'none';
+    triangle.classList.remove('down');
+    triangle.classList.remove('gray');
   }
 }
 
-
-/* TRIANGLE TO DISPLAY MORE CONTENT */ 
-function readMoreTriangle(container) {
-    var text = container.querySelector('.hidden-text');
-    var triangle = container.querySelector('.triangle-button');
-
-    // Check if the click target is inside the hidden text
-    if (event.target.closest('.hidden-text')) {
-        event.stopPropagation();  // Prevent the click event propagation
-        return;  // Exit the function without toggling the visibility
-    }
-
-
-
-    if (text.style.display === "none" || text.style.display === "") {
-        text.style.display = "block";
-        triangle.classList.add('down');
-        triangle.classList.add('gray');
-    } else {
-        text.style.display = "none";
-        triangle.classList.remove('down');
-        triangle.classList.remove('gray');
-    }
-}
-
-// Fixes in google analytics
-var approvedDomains = ['nicolasurdaneta.github.io'];
-
-function isApprovedDomain() {
-  return approvedDomains.includes(window.location.hostname);
-}
-if (isApprovedDomain()) {
-    // Your new GA code here
-    gtag('config', 'G-NEWTRACKINGID');  // For GA4
-}
