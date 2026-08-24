@@ -30,34 +30,15 @@ function closeMenu() {
 
 /* READ MORE */
 function readMore(btn) {
-  const abstract = btn.previousElementSibling;
-  if (!abstract) return;
+  const entry = btn.closest('.research-entry');
+  const content = entry ? entry.querySelector('.content') : btn.previousElementSibling;
+  if (!content) return;
 
-  abstract.classList.toggle('show');
-  const isOpen = abstract.classList.contains('show');
-  btn.textContent = isOpen ? 'Hide abstract' : 'Show abstract';
+  content.classList.toggle('show');
+  const isOpen = content.classList.contains('show');
+  const label = btn.dataset.label || 'abstract';
+  btn.textContent = isOpen ? `Hide ${label}` : `Show ${label}`;
   btn.classList.toggle('is-open', isOpen);
   btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-}
-
-/* TRIANGLE TO DISPLAY MORE CONTENT */
-function readMoreTriangle(container) {
-  const text = container.querySelector('.hidden-text');
-  const triangle = container.querySelector('.triangle-button');
-
-  if (event.target.closest('.hidden-text')) {
-    event.stopPropagation();
-    return;
-  }
-
-  if (text.style.display === 'none' || text.style.display === '') {
-    text.style.display = 'block';
-    triangle.classList.add('down');
-    triangle.classList.add('gray');
-  } else {
-    text.style.display = 'none';
-    triangle.classList.remove('down');
-    triangle.classList.remove('gray');
-  }
 }
 

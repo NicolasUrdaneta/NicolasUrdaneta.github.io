@@ -1,76 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <!-- Google tag (gtag.js) -->
-        <script src="GAscript.js"></script>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <script defer src="swup/dist/swup.min.js"></script>
-        <script defer src="script.js"></script>
-        <link href="styles.css" rel="stylesheet">
-        <link href="normalize.css" rel="stylesheet">
-        <title>Nicolás Urdaneta</title>
-        <link rel="shortcut icon" type="image/jpg" href="photos/small/favicon.png"/>
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="CV of Nicolás Urdaneta — education and research/teaching experience." />
+    <script defer src="GAscript.js"></script>
+    <script defer src="swup/dist/swup.min.js"></script>
+    <script defer src="script.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="normalize.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <title>CV | Nicolás Urdaneta</title>
+    <link rel="icon" type="image/png" href="photos/small/favicon.png" />
+</head>
 <body>
-    <header class="header">
-        <nav class="navbar">
-            <a href="/index.html" class="nav-logo"><b>Nicolás Urdaneta</b></a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="/index.html" class="nav-logo">Nicolás Urdaneta</a>
             <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="/index.html" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="/cv.html" class="nav-link">CV</a>
-                </li>
-                <li class="nav-item">
-                    <a href="/research.html" class="nav-link">Research</a>
-                </li>
+                <li class="nav-item"><a href="/index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="/research.html" class="nav-link">Research</a></li>
             </ul>
-            <div class="hamburger">
+            <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
-            
+            </button>
         </nav>
     </header>
 
-    <main id="swup" class="transition-fade">
-        <p style="font-size: 16pt; color: #101010; padding-left: 2%"> You can find my full cv <a href="cv/NUA_CV.pdf" target="_blank" title="My cv"><font color="#2471A3">here</font></a>.</p>
+    <main id="swup" class="transition-fade page-shell research-shell">
+        <section class="research-section" aria-labelledby="cv-download-heading">
+            <h2 id="cv-download-heading" class="section-title">Curriculum Vitae</h2>
+            <p class="entry-note">
+                <a class="button button-secondary" href="cv/NUA_CV.pdf" target="_blank" rel="noopener noreferrer">Download full CV (PDF)</a>
+            </p>
+        </section>
 
-        <p class="subtitle" style="margin-top: 3%; padding-left: 2%;"> Education</p>
-        <p style="color: #202020; margin-top: 1%; padding-left:3%; width: 90%;" >            
-            Ph.D. &nbsp;Economics.  &nbsp; Duke University &nbsp; - &nbsp; Durham, United States (2022 - Present) 
-            <br> 
-            M.A. &nbsp; Economics.  &nbsp; Universidad de Los Andes &nbsp; - &nbsp; Bogotá, Colombia (2019 - 2021)
-            <br>
-            B.A. &nbsp; &nbsp;Economics. &nbsp; Universidad de Los Andes &nbsp; - &nbsp; Bogotá, Colombia (2015 - 2019)
-        </p>
-        <p class="subtitle" style="margin-top: 3%; margin-bottom: 1%; padding-left: 2%"> Experience </p> 
-        <p style="color: #202020; margin-left:3%; width: 90%; display:inline; -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;"  >
-            Research Assisstant for <a
-            href="https://sites.google.com/site/yixusite/research" target="_blank"
-            class="externalsites">Daniel (Yi) Xu</a> and <a
-            href="https://www.felix-tintelnot.com" target="_blank"
-            class="externalsites">Felix Tintelnot</a>, Duke University (Fall 2024 - Present).
-            <br>
-            <br> 
-            Research Assisstant for <a
-            href="https://sites.google.com/view/marcela-eslava/home" target="_blank"
-            class="externalsites">Marcela Eslava</a>, Universidad de Los Andes (Fall 2019 - Spring 2022). <span style="font-size: 90%;"> Main research projects joint with <a
-                href="http://econweb.umd.edu/~haltiwan/" target="_blank"
-                class="externalsites">John Haltiwanger</a> and <a href="https://www.worldbank.org/en/about/people/m/marcela-mel-ndez" target="_blank" class="externalsites">Marcela Meléndez</a>. </span>
-            <br>
-            <br>
-            Teaching Assistant, Duke University. <span style="font-size: 90%;">First Year Ph.D. Econometrics sequence (Fall 2023 & Spring 2024). </span>
-            <br>
-            <br>
-            Teaching Assistant, Universidad de Los Andes. <span style="font-size: 90%;">Impact Evaluation for Public Policy (2020-II), Intermediate Econometrics (2020 Summer), World Economic History (2020-I), Intermediate Macroeconomics (2019-II & 2020-I). </span>
-        </p>
+        <section class="research-section" aria-labelledby="education-heading">
+            <h2 id="education-heading" class="section-title">Education</h2>
 
+            <article class="research-entry">
+                <h3 class="entry-title">Ph.D. in Economics</h3>
+                <p class="entry-meta">Duke University — Durham, NC, USA (2022 – Present)</p>
+            </article>
+
+            <article class="research-entry">
+                <h3 class="entry-title">M.A. in Economics</h3>
+                <p class="entry-meta">Universidad de los Andes — Bogotá, Colombia (2019 – 2021)</p>
+            </article>
+
+            <article class="research-entry">
+                <h3 class="entry-title">B.A. in Economics</h3>
+                <p class="entry-meta">Universidad de los Andes — Bogotá, Colombia (2015 – 2019)</p>
+            </article>
+        </section>
+
+        <section class="research-section" aria-labelledby="experience-heading">
+            <h2 id="experience-heading" class="section-title">Experience</h2>
+
+            <article class="research-entry">
+                <h3 class="entry-title">Research Assistant</h3>
+                <p class="entry-meta">For <a href="https://sites.google.com/site/yixusite/research" target="_blank" rel="noopener noreferrer" class="externalsites">Daniel (Yi) Xu</a> and <a href="https://www.felix-tintelnot.com" target="_blank" rel="noopener noreferrer" class="externalsites">Felix Tintelnot</a>, Duke University (Fall 2024 – Present)</p>
+            </article>
+
+            <article class="research-entry">
+                <h3 class="entry-title">Research Assistant</h3>
+                <p class="entry-meta">For <a href="https://sites.google.com/view/marcela-eslava/home" target="_blank" rel="noopener noreferrer" class="externalsites">Marcela Eslava</a>, Universidad de los Andes (Fall 2019 – Spring 2022)</p>
+                <p class="entry-note">Main research projects joint with <a href="http://econweb.umd.edu/~haltiwan/" target="_blank" rel="noopener noreferrer" class="externalsites">John Haltiwanger</a> and <a href="https://www.worldbank.org/en/about/people/m/marcela-mel-ndez" target="_blank" rel="noopener noreferrer" class="externalsites">Marcela Meléndez</a>.</p>
+            </article>
+
+            <article class="research-entry">
+                <h3 class="entry-title">Teaching Assistant</h3>
+                <p class="entry-meta">Duke University</p>
+                <p class="entry-note">First-year Ph.D. Econometrics sequence (Fall 2023 &amp; Spring 2024).</p>
+            </article>
+
+            <article class="research-entry">
+                <h3 class="entry-title">Teaching Assistant</h3>
+                <p class="entry-meta">Universidad de los Andes</p>
+                <p class="entry-note">Impact Evaluation for Public Policy (2020-II), Intermediate Econometrics (2020 Summer), World Economic History (2020-I), Intermediate Macroeconomics (2019-II &amp; 2020-I).</p>
+            </article>
+        </section>
     </main>
+
 </body>
 </html>
