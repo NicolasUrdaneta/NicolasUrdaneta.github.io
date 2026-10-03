@@ -49,14 +49,17 @@ html.is-leaving .transition-fade {
 
     /* TYPE SCALE (base: 1rem = 10px via html 62.5%)
        Bumped ~8% over the old Inter scale: Source Serif 4 has a smaller
-       x-height, so it reads smaller than Inter at the same px size. */
-    --text-xs:   1.4rem;   /* 14px — pills, badges, tiny labels */
-    --text-sm:   1.6rem;   /* 16px — meta, secondary, buttons */
-    --text-base: 1.8rem;   /* 18px — body paragraphs, entry lines */
-    --text-md:   2rem;     /* 20px — hero text, entry titles, nav links */
-    --text-lg:   2.4rem;   /* 24px — section headings */
-    --text-xl:   2.7rem;   /* 27px — page subtitles, profile name */
-    --text-2xl:  2.9rem;   /* 29px — nav logo, page titles */
+       x-height, so it reads smaller than Inter at the same px size.
+
+       Fluid: each step scales with viewport width, from its phone size
+       (~375px wide) up to its desktop size (reached at ~800px wide). */
+    --text-xs:   clamp(1.2rem, 1.02rem + 0.47vw, 1.4rem);  /* 12 → 14px — pills, badges, tiny labels */
+    --text-sm:   clamp(1.3rem, 1.04rem + 0.71vw, 1.6rem);  /* 13 → 16px — meta, secondary, buttons */
+    --text-base: clamp(1.4rem, 1.05rem + 0.94vw, 1.8rem);  /* 14 → 18px — body paragraphs, entry lines */
+    --text-md:   clamp(1.5rem, 1.06rem + 1.18vw, 2rem);    /* 15 → 20px — hero text, entry titles, nav links */
+    --text-lg:   clamp(1.8rem, 1.27rem + 1.41vw, 2.4rem);  /* 18 → 24px — section headings */
+    --text-xl:   clamp(2rem,   1.38rem + 1.65vw, 2.7rem);  /* 20 → 27px — page subtitles, profile name */
+    --text-2xl:  clamp(2.2rem, 1.58rem + 1.65vw, 2.9rem);  /* 22 → 29px — nav logo, page titles */
 }
 
 * {
@@ -175,6 +178,48 @@ a {
     padding-top: 0.8rem;
 }
 
+/* Research page runs one notch smaller than the site scale: ~1px less on
+   phones, 1–2px less on desktop. Overriding the tokens here resizes every
+   rule on the page that uses them. */
+.research-page {
+    --text-xs:   clamp(1.2rem,  1.11rem + 0.24vw, 1.3rem);   /* 12 → 13px   */
+    --text-sm:   clamp(1.25rem, 1.03rem + 0.59vw, 1.5rem);   /* 12.5 → 15px */
+    --text-base: clamp(1.35rem, 1.04rem + 0.82vw, 1.7rem);   /* 13.5 → 17px */
+    --text-md:   clamp(1.45rem, 1.1rem + 0.94vw,  1.85rem);  /* 14.5 → 18.5px */
+    --text-lg:   clamp(1.7rem,  1.26rem + 1.18vw, 2.2rem);   /* 17 → 22px   */
+    --text-xl:   clamp(1.9rem,  1.37rem + 1.41vw, 2.5rem);   /* 19 → 25px   */
+    --text-2xl:  clamp(2rem,    1.38rem + 1.65vw, 2.7rem);   /* 20 → 27px   */
+}
+
+/* Research page: tighter line spacing and entry padding so more
+   publications fit on screen. */
+.research-page .entry-title {
+    line-height: 1.15;   /* was 1.28 */
+}
+
+.research-page .entry-meta {
+    margin-top: 0;
+    line-height: 1.3;    /* was 1.55 */
+}
+
+.research-page p.content {
+    line-height: 1.5;    /* was 1.7 */
+}
+
+.research-page .entry-actions {
+    margin-top: 0.6rem;
+}
+
+.research-page .research-entry {
+    padding: 1.1rem 0 1.2rem;
+}
+
+/* First paper sits right under the section heading's rule, which already
+   provides separation, so it needs little top padding. */
+.research-page .research-entry:first-of-type {
+    padding-top: 0.4rem;
+}
+
 /* HEADER + NAV */
 .site-header {
     position: sticky;
@@ -201,6 +246,14 @@ a {
     font-weight: 600;
     letter-spacing: 0.01em;
     color: var(--accent);
+}
+
+/* Home shows the name as a large heading, so hide it in the bar there.
+   Keyed on the page content rather than removed from index.html because
+   swup swaps only <main> and keeps the header between pages.
+   visibility (not display) keeps the menu on the right. */
+body:has(.home-shell) .nav-logo {
+    visibility: hidden;
 }
 
 .nav-menu {
@@ -268,10 +321,35 @@ a {
     margin-bottom: 4.2rem;
 }
 
+.hero-heading {
+    margin-bottom: 1.8rem;
+}
+
+.hero-name {
+    font-family: var(--font-display);
+    /* Fluid: 26px on phones → 31px on tablet/desktop (reached at ~800px wide). */
+    font-size: clamp(2.6rem, 2.16rem + 1.18vw, 3.1rem);
+    font-weight: 600;
+    line-height: 1.1;
+    margin: 0;  /* normalize.css gives h1 a 0.67em margin */
+    color: var(--text);
+}
+
+.hero-title {
+    margin-top: 0.6rem;
+    font-size: var(--text-md);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
 .hero-text {
     max-width: 62rem;
     margin-bottom: 2.4rem;
     font-size: var(--text-md);
+    /* Justified; hyphenation avoids wide word gaps on narrow screens. */
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
 }
 
 .hero-actions {
@@ -286,7 +364,8 @@ a {
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    padding: 1.1rem 1.8rem;
+    /* Fluid: tighter on narrow screens, caps at the desktop size. */
+    padding: clamp(0.9rem, 0.6rem + 0.8vw, 1.1rem) clamp(1.2rem, 0.8rem + 1.6vw, 1.8rem);
     font-size: var(--text-sm);
     font-weight: 600;
     transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -605,24 +684,72 @@ table.desktop {
 
 /* MOBILE + TABLET */
 @media only screen and (max-width: 1025px) {
+    /* Small row gap keeps picture, name, title and buttons close together;
+       extra space is added back before the intro text and contact details. */
     .hero {
         grid-template-columns: 1fr;
         justify-items: center;
+        gap: 1.2rem;
     }
 
-    .hero-copy {
+    .hero-name {
+        line-height: 1.05;
+    }
+
+    .hero-title {
+        margin-top: 0;
+    }
+
+    .hero-actions {
+        margin-top: 0.4rem;
+    }
+
+    .hero-text,
+    .profile-details {
+        margin-top: 2rem;
+    }
+
+    /* Stacked order on phone/tablet: picture, name, buttons, intro text,
+       then contact details. Unwrapping both columns lets their children be
+       ordered directly as rows of the .hero grid. */
+    .hero-copy,
+    .profile-card {
+        display: contents;
+    }
+
+    .profile-image {
+        order: 1;
+        /* Same size as the desktop photo. */
+        width: min(100%, 260px);
+    }
+
+    .hero-heading {
+        order: 2;
         width: min(100%, 68rem);
+        margin-bottom: 0;
+    }
+
+    .hero-name,
+    .hero-title {
+        text-align: center;
+    }
+
+    .hero-actions {
+        order: 3;
+        width: min(100%, 68rem);
+        margin-bottom: 0;
     }
 
     .hero-text {
+        order: 4;
+        width: min(100%, 68rem);
         max-width: none;
-        text-align: left;
+        margin-bottom: 0;
     }
 
-    .profile-card {
-        max-width: 420px;
-        width: min(100%, 420px);
-        justify-self: center;
+    .profile-details {
+        order: 5;
+        padding-top: 0;
     }
 
     .hero-actions,
@@ -655,10 +782,6 @@ table.desktop {
     .navbar {
         width: min(var(--max-width), calc(100vw - 2.4rem));
         min-height: 72px;
-    }
-
-    .nav-logo {
-        font-size: var(--text-lg);
     }
 
     .nav-menu {
@@ -712,7 +835,6 @@ table.desktop {
     }
 
     .hero {
-        gap: 2rem;
         margin-bottom: 3.2rem;
         justify-items: stretch;
         text-align: left;
@@ -733,25 +855,40 @@ table.desktop {
         width: auto;
     }
 
-    .profile-card {
-        max-width: 300px;
-        width: min(100%, 300px);
+    .profile-image {
+        /* Fluid: ~205px on a 375px phone, up to 240px. */
+        width: clamp(180px, 55vw, 240px);
         justify-self: center;
-        margin-inline: auto;
     }
 
+    /* Tighter contact details block on phones. */
     .profile-details {
-        padding: 1.5rem 0 0;
         text-align: center;
+    }
+
+    .compact-details {
+        gap: 0.6rem;
     }
 
     .profile-meta {
         justify-items: center;
+        gap: 0;
+    }
+
+    .profile-role,
+    .profile-org,
+    .profile-location {
+        line-height: 1.3;
+    }
+
+    .profile-org,
+    .profile-location {
+        margin-top: 0;
     }
 
     .profile-contact-row {
         justify-items: center;
-        gap: 1.2rem;
+        gap: 0.2rem;
     }
 
     .profile-links {
@@ -781,6 +918,10 @@ table.desktop {
 
     .research-entry {
         padding: 1rem 0 1.1rem;
+    }
+
+    .research-page .research-entry {
+        padding: 0.8rem 0 0.9rem;
     }
 
     p {
@@ -815,12 +956,7 @@ table.desktop {
     }
 
     .nav-logo {
-        font-size: 2rem;
         max-width: 75vw;
-    }
-
-    .hero {
-        gap: 1.8rem;
     }
 
     .hero-actions {
@@ -832,11 +968,6 @@ table.desktop {
 
     .button {
         width: 100%;
-        padding: 1rem 1.4rem;
-    }
-
-    .profile-card {
-        width: min(100%, 280px);
     }
 
     .profile-role,
